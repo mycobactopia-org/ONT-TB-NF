@@ -1,0 +1,26 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/mycobactopia-org/ONT-TB-NF/dsl2-tbanalyzer/assets/schema_input.json",
+    "title": "ONT-TB-NF - params.input schema",
+    "description": "Schema for the file provided with params.input",
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+            "sample": {
+                "type": "string",
+                "pattern": "^\\S+$",
+                "errorMessage": "Sample name must be provided and cannot contain spaces",
+                "meta": ["id"]
+            },
+            "fastq_long": {
+                "type": "string",
+                "format": "file-path",
+                "exists": true,
+                "pattern": "^\\S+\\.f(ast)?q\\.gz$",
+                "errorMessage": "fastq_long must be provided (single Nanopore long-read FASTQ, pre-basecalled), a .fq.gz/.fastq.gz file"
+            }
+        },
+        "required": ["sample", "fastq_long"]
+    }
+}
